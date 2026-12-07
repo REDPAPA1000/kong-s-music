@@ -71,8 +71,9 @@ const resources = [
     duration: "40분",
     level: "보통",
     scoreLabel: "에듀테크 창작",
+    toolSecondaryRow: true,
     tools: [
-      { name: "밴드랩", url: "https://www.bandlab.com/", guideUrl: "https://www.douclass.com/viewer/SPC_C/61508", guideLabel: "밴드랩 수업안", videoUrl: "https://www.youtube.com/watch?v=hFfieHkDVnk" },
+      { name: "밴드랩", url: "https://www.bandlab.com/", guideUrl: "https://docs.google.com/presentation/d/1vG6BvD9hZqHbHizytBeu1K-WIPYm6J2H/edit?usp=sharing", guideLabel: "학생 안내 자료", videoUrl: "https://drive.google.com/file/d/1XuvJ9mCUP7tG8paUQMl2Kmaem1FxCkik/view?usp=sharing" },
     ],
     steps: [
       "좋아하는 곡의 드럼 소리에 귀를 기울여 어떤 박에 무엇이 들어가는지 세어 본다.",
@@ -339,7 +340,7 @@ const resources = [
     grade: "m3",
     domain: "창작",
     semester: "2학기",
-    title: "작곡가 스토리텔링 음악 콘텐츠 제작",
+    title: "작곡가 스토리텔링 콘텐츠",
     subtitle: "작곡가의 생애와 음악적 특징을 조사하고, 직접 쓴 가사와 창작 음원으로 60~120초 소개 영상을 만드는 수업",
     kind: "창작 영상 · 안내자료",
     duration: "4~5차시",
@@ -758,6 +759,31 @@ const resources = [
   }
 ];
 
+resources.push({
+  id: "music-video-creation-grade6",
+  grade: "6",
+  domain: "창작",
+  semester: "1학기",
+  title: "뮤직비디오 제작",
+  subtitle: "직접 쓴 8줄 이상의 노랫말을 SUNO로 노래로 만들고, Canva에서 5개 이상의 장면을 연결해 나만의 뮤직비디오를 제작하는 수업",
+  kind: "창작 · 음악과 영상",
+  duration: "4차시(예시)",
+  level: "보통",
+  scoreLabel: "뮤직비디오 창작",
+  tools: [
+    { name: "SUNO AI", launchLabel: "SUNO AI", url: "https://suno.com/ko" },
+    { name: "CanVa AI", launchLabel: "CanVa AI", url: "https://www.canva.com/ko_kr/canva-ai/" }
+  ],
+  additionalActions: [{ label: "학생 안내자료", url: "https://docs.google.com/presentation/d/1ZjPBsm7ykQQI9QlOBo0KTkEHmvi_IOBR/edit?usp=sharing" }],
+  steps: [
+    "표현할 주제와 제목을 정하고 나의 생각을 담아 노랫말을 8줄 이상 쓴다.",
+    "분위기·빠르기·장르를 정하고 교사의 도움을 받아 SUNO로 음악을 만든다.",
+    "노래에 어울리는 장면을 5개 이상 계획하고 Canva에서 영상으로 연결한다.",
+    "음악과 장면의 흐름을 확인하고 완성한 뮤직비디오를 저장한다."
+  ],
+  teacherNote: "학생 안내자료의 제작 순서와 평가 기준을 활용합니다. 음악 생성은 교사가 지원하고 학생이 주제와 표현 방법을 직접 결정하도록 안내합니다."
+});
+
 const semesterClasses = { "1학기": "semester-one", "2학기": "semester-two" };
 const domainClasses = { "가창": "domain-singing", "기악": "domain-instrument", "감상": "domain-listening", "창작": "domain-creating" };
 
@@ -901,9 +927,9 @@ function renderResources() {
     const hasGuide = tools.some((tool) => tool.guideUrl);
     const hasVideo = tools.some((tool) => tool.videoUrl);
     const toolPairs = tools.map((tool) => `
-      <div class="tool-pair">
+      <div class="tool-pair${item.toolSecondaryRow ? " tool-pair-secondary-row" : ""}">
         ${tool.url
-          ? `<a class="smart-launch" href="${tool.url}" target="_blank" rel="noopener">${tool.name} 바로 실행 <span aria-hidden="true">↗</span></a>`
+          ? `<a class="smart-launch" href="${tool.url}" target="_blank" rel="noopener">${tool.launchLabel || `${tool.name} 바로 실행`} <span aria-hidden="true">↗</span></a>`
           : `<span class="lesson-unavailable">${tool.name ? `${tool.name} 준비 중` : "프로그램 준비 중"}</span>`}
         ${!hasGuide ? "" : tool.guideUrl
           ? `<a class="guide-launch" href="${tool.guideUrl}" target="_blank" rel="noopener">${tool.guideLabel || `${tool.name} 수업안`}</a>`

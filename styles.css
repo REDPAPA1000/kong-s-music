@@ -181,6 +181,8 @@ main { overflow: clip; }
 /* 프로그램 둘을 나란히 — 한 칸에 실행 단추 위, 수업안 아래 */
 .tool-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tool-pair { display: grid; gap: 8px; align-content: start; }
+.tool-pair.tool-pair-secondary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-pair-secondary-row > .smart-launch { grid-column: 1 / -1; }
 .card-actions .video-launch { color: #7d2b2b; background: #ffeceb; border-color: #f7c7c3; }
 .card-actions .tool-pair .smart-launch,
 .card-actions .tool-pair .guide-launch,
