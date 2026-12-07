@@ -73,7 +73,7 @@ const resources = [
     scoreLabel: "에듀테크 창작",
     toolSecondaryRow: true,
     tools: [
-      { name: "밴드랩", url: "https://www.bandlab.com/", guideUrl: "https://docs.google.com/presentation/d/1vG6BvD9hZqHbHizytBeu1K-WIPYm6J2H/edit?usp=sharing", guideLabel: "학생 안내 자료", videoUrl: "https://drive.google.com/file/d/1XuvJ9mCUP7tG8paUQMl2Kmaem1FxCkik/view?usp=sharing" },
+      { name: "밴드랩", launchLabel: "BandLab AI", url: "https://www.bandlab.com/", guideUrl: "https://docs.google.com/presentation/d/1vG6BvD9hZqHbHizytBeu1K-WIPYm6J2H/edit?usp=sharing", guideLabel: "안내 자료", videoUrl: "https://drive.google.com/file/d/1XuvJ9mCUP7tG8paUQMl2Kmaem1FxCkik/view?usp=sharing" },
     ],
     steps: [
       "좋아하는 곡의 드럼 소리에 귀를 기울여 어떤 박에 무엇이 들어가는지 세어 본다.",
@@ -246,13 +246,16 @@ const resources = [
     duration: "40분",
     level: "보통",
     scoreLabel: "에듀테크 창작",
-    intro: [
-      { name: "CM송 퀴즈", url: "https://www.youtube.com/watch?v=2yo6q4rWYmI" },
-      { name: "CM송 정여진 모음", url: "https://www.youtube.com/watch?v=ocvvHTRtwXc" },
-    ],
-    tools: [
-      { name: "송메이커", url: "https://musiclab.chromeexperiments.com/Song-Maker/", guideUrl: "https://www.douclass.com/viewer/SPC_C/61504", videoUrl: "https://www.youtube.com/embed/Yc-7N2aO9ME" },
-      { name: "캔바", url: "https://www.canva.com/", guideUrl: "https://www.canva.com/ko_kr/create/ads/", guideLabel: "캔바 광고 만들기 수업안", videoUrl: "https://www.youtube.com/watch?v=MfL7pS3APAc", videoLabel: "캔바 광고 제작 소개 영상" },
+    actionRows: [
+      [
+        { label: "SONG MAKER AI", url: "https://musiclab.chromeexperiments.com/Song-Maker/", primary: true },
+        { label: "CanVa AI", url: "https://www.canva.com/ko_kr/canva-ai/", primary: true }
+      ],
+      [
+        { label: "크롬뮤직랩 소개", url: "https://drive.google.com/file/d/1sqkQ1-O_9rXT_v-1-BWECnMTAiIDYGYT/view?usp=sharing" },
+        { label: "안내 자료", url: "https://docs.google.com/presentation/d/1U2egBa-WeQs_M59ED9iOMGrESNz610XC/edit?usp=sharing" }
+      ],
+      [{ label: "CM송 퀴즈", url: "https://drive.google.com/file/d/1crkiA-wMiE_9x0H66L9ipNu_s_XKWrNC/view?usp=sharing" }]
     ],
     steps: [
       "귀에 남는 광고 노래를 떠올려 보고 왜 기억에 남는지 이야기한다.",
@@ -351,7 +354,16 @@ const resources = [
     soloAction: true,
     mediaUrl: "https://drive.google.com/file/d/1vgi4fwhLSM1UCzh-oTQvDT5_BB5QJ5Be/view?usp=sharing",
     primaryLabel: "창작 샘플 영상",
-    additionalActions: [{ label: "안내자료", url: "https://docs.google.com/presentation/d/1fb0KMiINufpQmwkce7QPXehnYpZ3s_Fx/edit?usp=sharing" }],
+    actionRows: [
+      [
+        { label: "SUNO AI", url: "https://suno.com/ko", primary: true },
+        { label: "CanVa AI", url: "https://www.canva.com/ko_kr/canva-ai/", primary: true }
+      ],
+      [
+        { label: "창작 샘플 영상", url: "https://drive.google.com/file/d/1vgi4fwhLSM1UCzh-oTQvDT5_BB5QJ5Be/view?usp=sharing" },
+        { label: "안내 자료", url: "https://docs.google.com/presentation/d/1fb0KMiINufpQmwkce7QPXehnYpZ3s_Fx/edit?usp=sharing" }
+      ]
+    ],
     mediaLabel: "바흐 창작 샘플 영상",
     mediaFeatures: ["작곡가 탐구", "가사 창작", "음원 제작", "소개 영상"],
     steps: [
@@ -375,8 +387,8 @@ const resources = [
     scoreLabel: "8마디 선율 창작",
     soloAction: true,
     mediaUrl: "https://musescore.org/ko",
-    primaryLabel: "뮤즈스코어",
-    additionalActions: [{ label: "학생 안내 자료", url: "https://docs.google.com/presentation/d/1fRZk6xTTC4Y20l-A2kO0izprLagW9gma/edit?usp=sharing" }],
+    primaryLabel: "MusicScore AI",
+    additionalActions: [{ label: "안내 자료", url: "https://docs.google.com/presentation/d/1fRZk6xTTC4Y20l-A2kO0izprLagW9gma/edit?usp=sharing" }],
     mediaLabel: "나만의 장면 음악",
     mediaFeatures: ["장면 표현", "8마디 작곡", "동기 반복·변형", "악보 제작"],
     steps: [
@@ -919,7 +931,7 @@ function renderResources() {
       ? `<a class="video-launch" href="${item.videoUrl}" target="_blank" rel="noopener">${item.videoLabel || "소개 영상"}</a>`
       : "";
     /* 감상처럼 영상 하나로 끝나는 수업은 곁다리 단추가 도리어 방해가 된다 */
-    const secondaryActions = item.grade === "1-2" || item.soloAction || (item.tools || []).length
+    const secondaryActions = item.grade === "1-2" || item.soloAction || (item.tools || []).length || item.actionRows
       ? ""
       : `<div class="secondary-actions${videoAction ? " two-by-two" : ""}">${guideAction}${videoAction}<a class="ibook-launch" href="${item.ibookUrl}" target="_blank" rel="noopener">교과서 EBOOK</a>${scoreAction}</div>`;
     /* 프로그램마다 한 칸을 두고, 그 안에 실행·수업안·소개 영상을 세로로 쌓는다.
@@ -949,11 +961,12 @@ function renderResources() {
     const toolActions = toolPairs
       ? `${introRow}<div class="tool-pairs" style="grid-template-columns:repeat(${tools.length},minmax(0,1fr))">${toolPairs}</div>`
       : "";
+    const rowActions = (item.actionRows || []).map((row) => `<div class="lesson-action-row" style="grid-template-columns:repeat(${row.length},minmax(0,1fr))">${row.map((action) => `<a class="${action.primary ? "smart-launch" : "guide-launch"}" href="${action.url}" target="_blank" rel="noopener">${action.label} <span aria-hidden="true">↗</span></a>`).join("")}</div>`).join("");
     return `
       <article class="resource-card ${semesterClasses[item.semester] || "semester-one"} ${domainClasses[item.domain] || "domain-singing"}">
         <div class="card-top"><div class="tag-group"><span class="semester-tag">${item.semester}</span><span class="domain-tag">${item.domain}</span></div></div>
         <div class="card-body"><h3>${item.title}</h3><p>${item.subtitle}</p><div class="card-meta"><span>◷ ${item.duration}</span><span>수준 ${item.level}</span>${scoreMeta}</div></div>
-        <div class="card-actions">${toolActions || primaryAction}${(item.additionalActions || []).map((action) => `<a class="guide-launch" href="${action.url}" target="_blank" rel="noopener">${action.label} <span aria-hidden="true">↗</span></a>`).join("")}${secondaryActions}</div>
+        <div class="card-actions">${rowActions || toolActions || primaryAction}${(item.additionalActions || []).map((action) => `<a class="guide-launch" href="${action.url}" target="_blank" rel="noopener">${action.label} <span aria-hidden="true">↗</span></a>`).join("")}${secondaryActions}</div>
       </article>`;
   }).join("");
 }
