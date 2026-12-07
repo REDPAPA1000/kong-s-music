@@ -170,6 +170,7 @@ const resources = [
     soloAction: true,
     mediaUrl: "https://www.youtube.com/watch?v=z7vjClodPdc",
     primaryLabel: "영상 바로 실행",
+    additionalActions: [{ label: "QR코드", url: "https://drive.google.com/file/d/1qucZoym7G2u4MiYnLCcBcFUz1R_vmk68/view?usp=sharing" }],
     mediaLabel: "지역별 아리랑 몰아 듣기",
     mediaFeatures: ["경기 아리랑", "진도 아리랑", "해주 아리랑", "밀양 아리랑", "강원도 아리랑", "정선 아리랑"],
     mediaSource: "피치쌤_피아노치는음악쌤",
@@ -334,6 +335,56 @@ const resources = [
     teacherNote: "높은 음을 낼 때에는 숨을 세게 밀기보다 일정한 호흡을 유지하도록 돕고, 합주 전에는 시작과 끝의 박을 함께 확인합니다."
   },
   {
+    id: "composer-storytelling-creation",
+    grade: "m3",
+    domain: "창작",
+    semester: "2학기",
+    title: "작곡가 스토리텔링 음악 콘텐츠 제작",
+    subtitle: "작곡가의 생애와 음악적 특징을 조사하고, 직접 쓴 가사와 창작 음원으로 60~120초 소개 영상을 만드는 수업",
+    kind: "창작 영상 · 안내자료",
+    duration: "4~5차시",
+    level: "보통",
+    scoreLabel: "음악 콘텐츠 제작",
+    soloAction: true,
+    mediaUrl: "https://drive.google.com/file/d/1vgi4fwhLSM1UCzh-oTQvDT5_BB5QJ5Be/view?usp=sharing",
+    primaryLabel: "창작 샘플 영상",
+    additionalActions: [{ label: "안내자료", url: "https://docs.google.com/presentation/d/1fb0KMiINufpQmwkce7QPXehnYpZ3s_Fx/edit?usp=sharing" }],
+    mediaLabel: "바흐 창작 샘플 영상",
+    mediaFeatures: ["작곡가 탐구", "가사 창작", "음원 제작", "소개 영상"],
+    steps: [
+      "바흐 샘플 영상을 보고 작곡가 소개, 가사와 음악, 영상 구성을 살펴본다.",
+      "소개할 작곡가를 정하고 생애·시대·음악적 특징·대표 작품을 조사한다.",
+      "조사 내용을 벌스와 반복 후렴이 있는 가사로 쓰고 음원을 제작한다.",
+      "자막과 화면을 음원에 맞춰 편집하여 60~120초 소개 영상을 완성한다."
+    ],
+    teacherNote: "안내자료의 제작 순서와 평가 기준을 확인하고 조사 출처, 가사 초안, 제작·수정 기록, 창작 음원과 최종 영상을 함께 준비합니다."
+  },
+  {
+    id: "my-first-soundtrack-creation",
+    grade: "m1",
+    domain: "창작",
+    semester: "2학기",
+    title: "나만의 장면 음악 작곡하기",
+    subtitle: "일상의 한 장면을 떠올려 뮤즈스코어로 다장조·4/4박자의 8마디 선율을 만들고, 빠르기와 셈여림으로 느낌을 표현하는 수업",
+    kind: "작곡 프로그램 · 학생 안내 자료",
+    duration: "4차시",
+    level: "보통",
+    scoreLabel: "8마디 선율 창작",
+    soloAction: true,
+    mediaUrl: "https://musescore.org/ko",
+    primaryLabel: "뮤즈스코어",
+    additionalActions: [{ label: "학생 안내 자료", url: "https://docs.google.com/presentation/d/1fRZk6xTTC4Y20l-A2kO0izprLagW9gma/edit?usp=sharing" }],
+    mediaLabel: "나만의 장면 음악",
+    mediaFeatures: ["장면 표현", "8마디 작곡", "동기 반복·변형", "악보 제작"],
+    steps: [
+      "표현할 장면과 느낌을 정하고 두 가지 악기 음색을 비교해 하나를 고른다.",
+      "다장조·4/4박자로 첫 4마디의 리듬과 선율을 만든다.",
+      "앞 동기를 반복·변형하여 8마디를 완성하고 빠르기와 셈여림을 표시한다.",
+      "재생하며 한 부분 이상 수정하고 원본 악보와 안내자료에 지정된 결과물을 저장한다."
+    ],
+    teacherNote: "학생 안내 자료의 음악 조건과 제출 기준을 확인합니다. 음표 길이 두 종류 이상, 쉼표 한 개 이상, 셈여림 기호 두 개 이상을 활용하고 직접 작곡합니다."
+  },
+  {
     id: "western-instruments-listening",
     grade: "m1",
     domain: "감상",
@@ -345,8 +396,9 @@ const resources = [
     level: "보통",
     scoreLabel: "영상 감상",
     soloAction: true,
-    mediaUrl: "https://www.youtube.com/watch?v=Tripp7H-IPE",
+    mediaUrl: "https://drive.google.com/file/d/1QKGF8gK7YlQlOjFrATjU_NX7sWC4A7Yw/view?usp=sharing",
     primaryLabel: "영상 바로 실행",
+    additionalActions: [{ label: "QR코드", url: "https://drive.google.com/file/d/11RiSGA7FDoByIC_yHOs-4CctwQY9_WLL/view?usp=sharing" }],
     mediaLabel: "서양악기 퀴즈 · 악기 맞추기",
     mediaFeatures: ["음색 구별", "악기 맞추기", "관현악기", "감상 수행평가"],
     mediaSource: "뮤콩이",
@@ -873,7 +925,7 @@ function renderResources() {
       <article class="resource-card ${semesterClasses[item.semester] || "semester-one"} ${domainClasses[item.domain] || "domain-singing"}">
         <div class="card-top"><div class="tag-group"><span class="semester-tag">${item.semester}</span><span class="domain-tag">${item.domain}</span></div></div>
         <div class="card-body"><h3>${item.title}</h3><p>${item.subtitle}</p><div class="card-meta"><span>◷ ${item.duration}</span><span>수준 ${item.level}</span>${scoreMeta}</div></div>
-        <div class="card-actions">${toolActions || primaryAction}${secondaryActions}</div>
+        <div class="card-actions">${toolActions || primaryAction}${(item.additionalActions || []).map((action) => `<a class="guide-launch" href="${action.url}" target="_blank" rel="noopener">${action.label} <span aria-hidden="true">↗</span></a>`).join("")}${secondaryActions}</div>
       </article>`;
   }).join("");
 }
